@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Payment</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+.amount {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 15px 0;
+    color: #00ffcc;
+}
+
+.number {
+    background: white;
+    color: black;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #00ffcc;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #00ccaa;
+}
+
+.timer {
+    font-size: 18px;
+    margin-top: 15px;
+    color: #ffcc00;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Payment Required</h2>
+
+    <p>ফোন আনলক করতে পেমেন্ট করুন</p>
+
+    <div class="amount">৳2300</div>
+
+    <div class="number" id="num">01827366104</div>
+
+    <button onclick="copyNumber()">Copy Number</button>
+
+    <div class="timer">
+        সময় বাকি: <span id="time">24:00</span>
+    </div>
+</div>
+
+<script>
+function copyNumber() {
+    var text = document.getElementById("num").innerText;
+    navigator.clipboard.writeText(text);
+    alert("Number copied: " + text);
+}
+
+// Timer
+let totalSeconds = 24 * 60;
+
+function updateTimer() {
+    let minutes = Math.floor(totalSeconds / 60);
+    let seconds = totalSeconds % 60;
+
+    document.getElementById("time").textContent =
+        String(minutes).padStart(2, '0') + ":" + String(seconds).padStart(2, '0');
+
+    if (totalSeconds > 0) {
+        totalSeconds--;
+    }
+}
+
+setInterval(updateTimer, 1000);
+</script>
+
+</body>
+</html>
